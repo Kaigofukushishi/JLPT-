@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JLPT Pastel 🌸 Học Từ Vựng Dễ Thương</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --card: #FFFFFF;
+      --pink: #FF9EAA;
+      --pink-soft: #FFE4E8;
+      --mint: #8AD7C3;
+      --mint-soft: #E5F7F2;
+      --yellow: #FFD97D;
+      --yellow-soft: #FFF6DC;
+      --text: #4A403A;
+      --muted: #8C7E75;
+      --border: #F2E6DC;
+      --shadow: 0 8px 24px rgba(149, 118, 95, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', 'Zen Maru Gothic', sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#F6E6E0 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #FFE4E8 0%, #FFF6DC 50%, #E5F7F2 100%);
+      padding: 28px 16px 22px;
+      text-align: center;
+      border-bottom: 2px dashed #F2D7D9;
+    }
+    header h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #D96C7B;
+      margin-bottom: 6px;
+    }
+    header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Level Tabs */
+    .level-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .level-btn {
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .level-btn:hover { transform: translateY(-2px); border-color: var(--pink); }
+    .level-btn.active {
+      background: var(--pink);
+      color: #fff;
+      border-color: var(--pink);
+      box-shadow: 0 4px 12px rgba(255, 158, 170, 0.4);
+    }
+
+    /* Controls & Progress */
+    .toolbar {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .toggles { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+    .pill-btn.active {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+      color: #2A7A65;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 180px;
+      max-width: 280px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .progress-bar {
+      height: 10px;
+      background: #F4EAE4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pink), var(--yellow));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Mode Switch */
+    .mode-switch {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      justify-content: center;
+    }
+    .mode-btn {
+      border: none;
+      background: #F5EBE6;
+      color: var(--text);
+      padding: 10px 20px;
+      border-radius: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+    .mode-btn.active {
+      background: var(--yellow);
+      color: #5C4300;
+      box-shadow: 0 4px 12px rgba(255, 217, 125, 0.5);
+    }
+
+    /* Vocab List Cards */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .vocab-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, border-color 0.2s;
+      position: relative;
+    }
+    .vocab-card:hover { transform: translateY(-3px); border-color: var(--pink); }
+    .vocab-card.learned {
+      border-color: var(--mint);
+      background: #FCFFFD;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .word-jp {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #3E332E;
+      line-height: 1.3;
+    }
+    .word-furi {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 0.92rem;
+      color: #D96C7B;
+      margin-bottom: 6px;
+    }
+    .word-pos {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--pink-soft);
+      color: #C85668;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .word-meaning {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .word-example {
+      background: #FFF9F3;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      color: #6B5E56;
+    }
+    .word-example .ex-jp {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .hidden-text { visibility: hidden; }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: #FFFDF7;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: 0.15s;
+    }
+    .icon-btn:hover { background: var(--pink-soft); border-color: var(--pink); }
+    .icon-btn.done { background: var(--mint); border-color: var(--mint); color: #fff; }
+
+    /* Flashcard Mode */
+    .flashcard-wrap {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .flashcard-scene {
+      width: 100%;
+      max-width: 440px;
+      height: 270px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flashcard-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s;
+    }
+    .flashcard-inner.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      background: var(--card);
+      border: 3px solid var(--pink);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      border-color: var(--mint);
+      background: #FAFFFD;
+    }
+    .fc-jp {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .fc-furi { color: #D96C7B; font-size: 1.15rem; font-weight: 700; }
+    .fc-hint { font-size: 0.85rem; color: var(--muted); margin-top: 14px; }
+    .fc-nav { display: flex; gap: 12px; align-items: center; }
+
+    /* Quiz Mode */
+    .quiz-box {
+      display: none;
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .quiz-word {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin: 10px 0 4px;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .quiz-opt {
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .quiz-opt:hover { border-color: var(--pink); }
+    .quiz-opt.correct { background: var(--mint-soft); border-color: var(--mint); color: #1E6B56; }
+    .quiz-opt.wrong { background: var(--pink-soft); border-color: var(--pink); color: #B83E50; }
+    .quiz-feedback { margin-top: 16px; font-weight: 800; min-height: 24px; }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 540px) {
+      .quiz-options { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌸 JLPT Pastel 🍵</h1>
+    <p>Học từ vựng tiếng Nhật mỗi ngày thật nhẹ nhàng & dễ thương</p>
+  </header>
+
+  <div class="container">
+    <!-- Chọn cấp độ -->
+    <div class="level-tabs" id="levelTabs"></div>
+
+    <!-- Thanh công cụ -->
+    <div class="toolbar">
+      <div class="toggles">
+        <button class="pill-btn active" id="toggleFuri" onclick="toggleFuri()">Furigana: Bật</button>
+        <button class="pill-btn active" id="toggleMean" onclick="toggleMean()">Nghĩa: Bật</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Tiến độ đã thuộc</span>
+          <span id="progressText">0/0</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chuyển chế độ học -->
+    <div class="mode-switch">
+      <button class="mode-btn active" onclick="setMode('list', this)">📋 Danh sách</button>
+      <button class="mode-btn" onclick="setMode('flashcard', this)">🃏 Flashcard</button>
+      <button class="mode-btn" onclick="setMode('quiz', this)">🎯 Mini Quiz</button>
+    </div>
+
+    <!-- 1. Chế độ Danh sách -->
+    <div class="vocab-grid" id="vocabGrid"></div>
+
+    <!-- 2. Chế độ Flashcard -->
+    <div class="flashcard-wrap" id="flashcardWrap">
+      <div class="flashcard-scene" onclick="flipCard()">
+        <div class="flashcard-inner" id="fcInner">
+          <div class="fc-face">
+            <div class="fc-jp" id="fcJp"></div>
+            <div class="fc-furi" id="fcFuri"></div>
+            <div class="fc-hint">Chạm vào thẻ để xem nghĩa ✨</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="word-pos" id="fcPos"></div>
+            <div class="word-meaning" id="fcMeaning" style="font-size:1.35rem;"></div>
+            <div class="word-example" id="fcExample" style="width:100%;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-nav">
+        <button class="pill-btn" onclick="prevCard()">⬅️ Trước</button>
+        <button class="pill-btn" onclick="speakWord(currentList()[fcIndex].jp)">🔊 Nghe</button>
+        <span id="fcCounter" style="font-weight:800; color:var(--muted);">1 / 1</span>
+        <button class="pill-btn" onclick="nextCard()">Tiếp ➡️</button>
+      </div>
+    </div>
+
+    <!-- 3. Chế độ Quiz -->
+    <div class="quiz-box" id="quizBox">
+      <div style="color:var(--muted); font-weight:700; font-size:0.9rem;">Chọn nghĩa đúng của từ sau:</div>
+      <div class="quiz-word" id="quizWord"></div>
+      <div class="word-furi" id="quizFuri"></div>
+      <button class="pill-btn" onclick="speakWord(quizCurrent.jp)" style="margin-top:6px;">🔊 Nghe phát âm</button>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <button class="level-btn active" onclick="nextQuiz()" style="margin-top:16px;">Câu tiếp theo ➡️</button>
+    </div>
+  </div>
+
+  <footer>
+    Made with 💖 for JLPT learners • Host on GitHub Pages
+  </footer>
+
+  <script>
+    // =========================================
+    // DỮ LIỆU TỪ VỰNG (Bạn chỉ cần thêm từ vào đây!)
+    // =========================================
+    const VOCAB_DATA = {
+      "N3 - Bài 1": [
+        {
+          jp: "習慣",
+          furi: "しゅうかん",
+          pos: "Danh từ",
+          vi: "Thói quen, tập quán",
+          exJp: "毎朝運動する習慣があります。",
+          exVi: "Tôi có thói quen tập thể dục mỗi sáng."
+        },
+        {
+          jp: "努力",
+          furi: "どりょく",
+          pos: "Danh từ / する",
+          vi: "Nỗ lực, cố gắng",
+          exJp: "夢のために毎日努力しています。",
+          exVi: "Tôi nỗ lực mỗi ngày vì ước mơ."
+        },
+        {
+          jp: "経験",
+          furi: "けいけん",
+          pos: "Danh từ / する",
+          vi: "Kinh nghiệm, trải nghiệm",
+          exJp: "日本で働いた経験があります。",
+          exVi: "Tôi có kinh nghiệm làm việc ở Nhật."
+        },
+        {
+          jp: "準備",
+          furi: "じゅんび",
+          pos: "Danh từ / する",
+          vi: "Chuẩn bị",
+          exJp: "試験の準備はもう終わりました。",
+          exVi: "Việc chuẩn bị cho kỳ thi đã xong rồi."
+        },
+        {
+          jp: "応援",
+          furi: "おうえん",
+          pos: "Danh từ / する",
+          vi: "Cổ vũ, ủng hộ",
+          exJp: "いつも応援していますよ！",
+          exVi: "Tôi luôn ủng hộ bạn đấy!"
+        },
+        {
+          jp: "笑顔",
+          furi: "えがお",
+          pos: "Danh từ",
+          vi: "Nụ cười, gương mặt cười",
+          exJp: "彼女の笑顔はとてもかわいいです。",
+          exVi: "Nụ cười của cô ấy rất dễ thương."
+        }
+      ],
+      "N4 - Bài 1": [
+        {
+          jp: "予約",
+          furi: "よやく",
+          pos: "Danh từ / する",
+          vi: "Đặt trước",
+          exJp: "レストランを予約しました。",
+          exVi: "Tôi đã đặt bàn nhà hàng rồi."
+        },
+        {
+          jp: "丁寧",
+          furi: "ていねい",
+          pos: "Tính từ -な",
+          vi: "Lịch sự, cẩn thận",
+          exJp: "先生はとても丁寧に教えてくれます。",
+          exVi: "Thầy cô dạy rất tận tình."
+        },
+        {
+          jp: "安心",
+          furi: "あんしん",
+          pos: "Danh từ / する",
+          vi: "Yên tâm",
+          exJp: "無事で安心しました。",
+          exVi: "Bình an vô sự nên tôi yên tâm rồi."
+        }
+      ],
+      "N5 - Bài 1": [
+        {
+          jp: "桜",
+          furi: "さくら",
+          pos: "Danh từ",
+          vi: "Hoa anh đào",
+          exJp: "春に桜が咲きます。",
+          exVi: "Vào mùa xuân hoa anh đào nở."
+        },
+        {
+          jp: "友達",
+          furi: "ともだち",
+          pos: "Danh từ",
+          vi: "Bạn bè",
+          exJp: "友達とカフェへ行きます。",
+          exVi: "Tôi đi quán cà phê cùng bạn."
+        },
+        {
+          jp: "勉強",
+          furi: "べんきょう",
+          pos: "Danh từ / する",
+          vi: "Học tập",
+          exJp: "毎日日本語を勉強します。",
+          exVi: "Tôi học tiếng Nhật mỗi ngày."
+        }
+      ]
+    };
+
+    // Trạng thái ứng dụng
+    let currentLevel = Object.keys(VOCAB_DATA)[0];
+    let showFuri = true;
+    let showMean = true;
+    let fcIndex = 0;
+    let quizCurrent = null;
+    let learnedMap = JSON.parse(localStorage.getItem('jlpt_pastel_learned') || '{}');
+
+    function currentList() {
+      return VOCAB_DATA[currentLevel];
+    }
+
+    function wordKey(word) {
+      return `${currentLevel}__${word.jp}`;
+    }
+
+    function speakWord(text) {
+      if (!('speechSynthesis' in window)) {
+        alert('Trình duyệt của bạn chưa hỗ trợ đọc tự động.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ja-JP';
+      utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderLevelTabs() {
+      const wrap = document.getElementById('levelTabs');
+      wrap.innerHTML = '';
+      Object.keys(VOCAB_DATA).forEach(lvl => {
+        const btn = document.createElement('button');
+        btn.className = 'level-btn' + (lvl === currentLevel ? ' active' : '');
+        btn.textContent = lvl;
+        btn.onclick = () => {
+          currentLevel = lvl;
+          fcIndex = 0;
+          renderAll();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function toggleFuri() {
+      showFuri = !showFuri;
+      const btn = document.getElementById('toggleFuri');
+      btn.classList.toggle('active', showFuri);
+      btn.textContent = `Furigana: ${showFuri ? 'Bật' : 'Tắt'}`;
+      renderList();
+      renderFlashcard();
+    }
+
+    function toggleMean() {
+      showMean = !showMean;
+      const btn = document.getElementById('toggleMean');
+      btn.classList.toggle('active', showMean);
+      btn.textContent = `Nghĩa: ${showMean ? 'Bật' : 'Tắt'}`;
+      renderList();
+    }
+
+    function toggleLearned(word) {
+      const key = wordKey(word);
+      learnedMap[key] = !learnedMap[key];
+      localStorage.setItem('jlpt_pastel_learned', JSON.stringify(learnedMap));
+      renderList();
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const list = currentList();
+      const done = list.filter(w => learnedMap[wordKey(w)]).length;
+      document.getElementById('progressText').textContent = `${done}/${list.length}`;
+      const pct = list.length ? Math.round((done / list.length) * 100) : 0;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    function renderList() {
+      const grid = document.getElementById('vocabGrid');
+      grid.innerHTML = '';
+      currentList().forEach(w => {
+        const isDone = !!learnedMap[wordKey(w)];
+        const card = document.createElement('div');
+        card.className = 'vocab-card' + (isDone ? ' learned' : '');
+        card.innerHTML = `
+          <div class="card-top">
+            <div>
+              <div class="word-jp">${w.jp}</div>
+              <div class="word-furi ${showFuri ? '' : 'hidden-text'}">${w.furi}</div>
+            </div>
+            <div class="card-actions">
+              <button class="icon-btn" title="Nghe" onclick="speakWord('${w.jp}')">🔊</button>
+              <button class="icon-btn ${isDone ? 'done' : ''}" title="Đánh dấu đã thuộc" onclick='toggleLearned(${JSON.stringify(w)})'>✓</button>
+            </div>
+          </div>
+          <span class="word-pos">${w.pos}</span>
+          <div class="word-meaning ${showMean ? '' : 'hidden-text'}">${w.vi}</div>
+          <div class="word-example">
+            <div class="ex-jp">${w.exJp}</div>
+            <div class="${showMean ? '' : 'hidden-text'}">${w.exVi}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function setMode(mode, el) {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('vocabGrid').style.display = mode === 'list' ? 'grid' : 'none';
+      document.getElementById('flashcardWrap').style.display = mode === 'flashcard' ? 'flex' : 'none';
+      document.getElementById('quizBox').style.display = mode === 'quiz' ? 'block' : 'none';
+      if (mode === 'flashcard') renderFlashcard();
+      if (mode === 'quiz') nextQuiz();
+    }
+
+    function renderFlashcard() {
+      const list = currentList();
+      if (!list.length) return;
+      const w = list[fcIndex];
+      document.getElementById('fcInner').classList.remove('flipped');
+      document.getElementById('fcJp').textContent = w.jp;
+      document.getElementById('fcFuri').textContent = showFuri ? w.furi : '';
+      document.getElementById('fcPos').textContent = w.pos;
+      document.getElementById('fcMeaning').textContent = w.vi;
+      document.getElementById('fcExample').innerHTML = `<div class="ex-jp">${w.exJp}</div><div>${w.exVi}</div>`;
+      document.getElementById('fcCounter').textContent = `${fcIndex + 1} / ${list.length}`;
+    }
+
+    function flipCard() {
+      document.getElementById('fcInner').classList.toggle('flipped');
+    }
+    function nextCard() {
+      const list = currentList();
+      fcIndex = (fcIndex + 1) % list.length;
+      renderFlashcard();
+    }
+    function prevCard() {
+      const list = currentList();
+      fcIndex = (fcIndex - 1 + list.length) % list.length;
+      renderFlashcard();
+    }
+
+    function nextQuiz() {
+      const allWords = Object.values(VOCAB_DATA).flat();
+      const list = currentList();
+      quizCurrent = list[Math.floor(Math.random() * list.length)];
+      document.getElementById('quizWord').textContent = quizCurrent.jp;
+      document.getElementById('quizFuri').textContent = showFuri ? quizCurrent.furi : '';
+      document.getElementById('quizFeedback').textContent = '';
+
+      const options = [quizCurrent.vi];
+      while (options.length < Math.min(4, allWords.length)) {
+        const rand = allWords[Math.floor(Math.random() * allWords.length)].vi;
+        if (!options.includes(rand)) options.push(rand);
+      }
+      options.sort(() => Math.random() - 0.5);
+
+      const optWrap = document.getElementById('quizOptions');
+      optWrap.innerHTML = '';
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+          if (opt === quizCurrent.vi) {
+            btn.classList.add('correct');
+            document.getElementById('quizFeedback').textContent = '🎉 Chính xác! Giỏi quá!';
+          } else {
+            btn.classList.add('wrong');
+            document.getElementById('quizFeedback').textContent = `❌ Chưa đúng rồi. Đáp án là: ${quizCurrent.vi}`;
+          }
+        };
+        optWrap.appendChild(btn);
+      });
+    }
+
+    function renderAll() {
+      renderLevelTabs();
+      renderList();
+      updateProgress();
+      renderFlashcard();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
